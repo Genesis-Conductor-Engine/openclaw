@@ -6,9 +6,11 @@ self-hosted-runner:
     # Blacksmith CI runners
     - blacksmith-4vcpu-ubuntu-2404
     - blacksmith-8vcpu-ubuntu-2404
+    - blacksmith-4vcpu-bmi-node-python
+    - blacksmith-8vcpu-bmi-node-python
+    - blacksmith-16vcpu-bmi-node-python
+    - blacksmith-32vcpu-bmi-node-python
     - blacksmith-8vcpu-windows-2025
-    - blacksmith-16vcpu-ubuntu-2404
-    - blacksmith-32vcpu-ubuntu-2404
     - blacksmith-16vcpu-windows-2025
     - blacksmith-32vcpu-windows-2025
     - blacksmith-16vcpu-ubuntu-2404-arm

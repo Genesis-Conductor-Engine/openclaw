@@ -115,8 +115,8 @@ jobs:
               check_name: shard.checkName,
               extensions_csv: shard.extensionIds.join(","),
               runner: [0, 1, 2, 3].includes(shard.index)
-                ? "blacksmith-8vcpu-ubuntu-2404"
-                : "blacksmith-4vcpu-ubuntu-2404",
+                ? "blacksmith-8vcpu-bmi-node-python"
+                : "blacksmith-4vcpu-bmi-node-python",
               shard_index: shard.index + 1,
               task: "extensions-batch",
             }));
@@ -209,7 +209,7 @@ jobs:
     name: ${{ matrix.check_name }}
     needs: [preflight]
     if: needs.preflight.outputs.run_plugin_prerelease_static == 'true'
-    runs-on: ${{ github.event_name == 'workflow_dispatch' && 'ubuntu-24.04' || 'blacksmith-8vcpu-ubuntu-2404' }}
+    runs-on: ${{ github.event_name == 'workflow_dispatch' && 'ubuntu-24.04' || 'blacksmith-8vcpu-bmi-node-python' }}
     timeout-minutes: 45
     strategy:
       fail-fast: false
