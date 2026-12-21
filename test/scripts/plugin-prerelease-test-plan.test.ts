@@ -274,7 +274,7 @@ describe("scripts/lib/plugin-prerelease-test-plan.mjs", () => {
         contents: "read",
       },
       "runs-on":
-        "${{ github.event_name == 'workflow_dispatch' && 'ubuntu-24.04' || 'blacksmith-8vcpu-ubuntu-2404' }}",
+        "${{ github.event_name == 'workflow_dispatch' && 'ubuntu-24.04' || 'blacksmith-8vcpu-bmi-node-python' }}",
       steps: [
         {
           name: "Checkout",
@@ -359,7 +359,7 @@ describe("scripts/lib/plugin-prerelease-test-plan.mjs", () => {
     ).toEqual({
       check_name: "check-dependencies",
       task: "dependencies",
-      runner: "blacksmith-8vcpu-ubuntu-2404",
+      runner: "blacksmith-8vcpu-bmi-node-python",
     });
     expect(
       workflow.jobs["check-shard"].steps.find((step) => step.name === "Run check shard").run,
